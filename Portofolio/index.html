@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syalwa Insani | Portofolio Lengkap</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-sub: #f8fafc;
+            --primary: #4f46e5; 
+            --primary-soft: #eef2ff;
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); line-height: 1.6; scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 8%; position: sticky; top: 0;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+        }
+        .logo { font-size: 1.3rem; font-weight: 800; text-decoration: none; color: var(--text-dark); }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section - FOTO DI SAMPING TEKS */
+        section { padding: 5rem 8%; }
+        .hero { 
+            min-height: 80vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 4rem;
+        }
+        .hero-text { flex: 1; }
+        .hero-image { flex: 0 0 350px; display: flex; justify-content: center; position: relative; }
+        
+        .profile-img {
+            width: 350px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 40px;
+            border: 10px solid var(--primary-soft);
+            box-shadow: var(--shadow);
+            transition: 0.4s;
+        }
+        .profile-img:hover { transform: scale(1.02); border-color: var(--primary); }
+
+        .badge { 
+            background: var(--primary-soft); color: var(--primary); 
+            padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.8rem; 
+            font-weight: 700; display: inline-block; margin-bottom: 1.5rem; 
+        }
+        h1 { font-size: 3.8rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.1; }
+        .hero p { font-size: 1.15rem; color: var(--text-gray); margin-bottom: 2rem; max-width: 600px; }
+        .accent { color: var(--primary); }
+
+        .contact-pills { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .pill { 
+            display: flex; align-items: center; gap: 0.6rem; 
+            background: white; border: 1px solid var(--border); 
+            padding: 0.7rem 1.2rem; border-radius: 12px; 
+            font-size: 0.9rem; color: var(--text-dark); text-decoration: none; 
+            font-weight: 600; transition: 0.3s;
+        }
+        .pill:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow); }
+
+        /* Grid System */
+        .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
+        .card { background: white; border: 1px solid var(--border); padding: 2rem; border-radius: 24px; transition: 0.3s; }
+        .span-2 { grid-column: span 2; }
+        .section-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 2.5rem; }
+
+        /* Timeline Pendidikan */
+        .timeline { border-left: 2px solid var(--primary-soft); padding-left: 1.5rem; position: relative; }
+        .timeline-item { margin-bottom: 2rem; position: relative; }
+        .timeline-item::before { 
+            content: ''; position: absolute; left: -1.95rem; top: 0.4rem; 
+            width: 12px; height: 12px; background: white; border: 3px solid var(--primary); border-radius: 50%; 
+        }
+        .gpa-badge { background: #10b981; color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 800; margin-left: 0.5rem; }
+
+        /* Experience Card */
+        .exp-card { border-left: 4px solid var(--primary); }
+        .exp-card span { font-size: 0.8rem; font-weight: 800; color: var(--primary); display: block; margin-bottom: 0.5rem; }
+
+        /* Skill Visuals */
+        .skill-group { margin-bottom: 1.2rem; }
+        .skill-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 700; font-size: 0.9rem; }
+        .skill-bar { height: 8px; background: var(--primary-soft); border-radius: 10px; overflow: hidden; }
+        .skill-progress { height: 100%; background: var(--primary); border-radius: 10px; }
+
+        .tag-container { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+        .tag { background: var(--bg-sub); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); }
+
+        footer { text-align: center; padding: 4rem; background: var(--bg-sub); border-top: 1px solid var(--border); color: var(--text-gray); font-size: 0.85rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .hero { flex-direction: column-reverse; text-align: center; gap: 2rem; }
+            .hero-text { display: flex; flex-direction: column; align-items: center; }
+            .hero h1 { font-size: 3rem; }
+            .contact-pills { justify-content: center; }
+        }
+        @media (max-width: 992px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+            .nav-links { display: none; }
+            .profile-img { width: 280px; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Syalwa<span>Folio.</span></a>
+        <ul class="nav-links">
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+        </ul>
+        <a href="mailto:insanisyalwa@gmail.com" class="pill" style="background:var(--primary); color:white; border:none;">Let's Talk</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="profil">
+        <div class="hero-text">
+            <div class="badge">TRPL Student & Public Speaker</div>
+            <h1>Syalwa <span class="accent">Insani.</span></h1>
+            <p>Mahasiswi Teknologi Rekayasa Perangkat Lunak tingkat pertama di Politeknik Astra. Memiliki dedikasi tinggi dalam organisasi dan komunikasi interpersonal serta minat besar pada pengembangan teknologi.</p>
+            
+            <div class="contact-pills">
+                <a href="mailto:insanisyalwa@gmail.com" class="pill"><i class="bi bi-envelope"></i> insanisyalwa@gmail.com</a>
+                <a href="https://wa.me/62895360942324" class="pill"><i class="bi bi-telephone"></i> 0895-3609-42324</a>
+                <a href="#" class="pill"><i class="bi bi-geo-alt"></i> Bekasi / Jakarta</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- PASTIKAN FILE foto-profil.jpeg ADA DI FOLDER YANG SAMA DENGAN FILE INI -->
+            <img src="foto-profil.jpeg" alt="Foto Syalwa Insani" class="profile-img">
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN & BIODATA -->
+    <section id="pendidikan" style="background: var(--bg-sub);">
+        <h2 class="section-title">Pendidikan & <span class="accent">Biodata</span></h2>
+        <div class="grid-container">
+            <div class="card span-2">
+                <h3>Riwayat Pendidikan</h3>
+                <div class="timeline" style="margin-top: 1.5rem;">
+                    <div class="timeline-item">
+                        <span>Agu 2025 - Sekarang</span>
+                        <h4>Politeknik Astra <span class="gpa-badge">IPK: 5.00</span></h4>
+                        <p>D4 Teknologi Rekayasa Perangkat Lunak (Semester 1)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span>Jul 2022 - Mei 2025</span>
+                        <h4>SMAN 89 Jakarta</h4>
+                        <p>Matematika dan Ilmu Pengetahuan Alam (MIPA) | Rata-Rata: 90,91</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Informasi Pribadi</h3>
+                <ul style="list-style: none; font-size: 0.95rem;">
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-calendar-event accent"></i> Jakarta, 25 Oktober 2006</li>
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-geo-alt accent"></i> Bekasi, Jawa Barat</li>
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-linkedin accent"></i> Linkedin, Syalwa Insani</li>
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-github accent"></i> Github, Syalwain</li>
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-translate accent"></i> Indonesia (Sangat Cakap)</li>
+                    <li style="margin-bottom: 1.2rem;"><i class="bi bi-translate accent"></i> English (Basic/Rendah)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENGALAMAN LENGKAP -->
+    <section id="pengalaman">
+        <h2 class="section-title">Pengalaman <span class="accent">& Organisasi</span></h2>
+        <div class="grid-container">
+            <div class="card exp-card">
+                <span>Agu 2025 - Sekarang</span>
+                <h4>Kepala Divisi Publikasi Humas</h4>
+                <p style="font-size: 0.85rem; color: var(--text-gray);">Karang Taruna - Bertanggung jawab mengoordinasikan strategi publikasi, produksi konten, dan pembuatan broadcast.</p>
+            </div>
+            <div class="card exp-card">
+                <span>Jan 2026 - Sekarang</span>
+                <h4>Marketing Squad</h4>
+                <p style="font-size: 0.85rem; color: var(--text-gray);">Politeknik Astra - Bertanggung jawab dalam mengembangkan strategi pemasaran kampus secara aktif.</p>
+            </div>
+            <div class="card exp-card">
+                <span>Okt 2025 - Sekarang</span>
+                <h4>Agent SHE</h4>
+                <p style="font-size: 0.85rem; color: var(--text-gray);">Safety Healthy Environment - Mengawasi tanggap darurat (APAR, Hydrant, P3K) dan edukasi keselamatan kerja.</p>
+            </div>
+            <div class="card exp-card">
+                <span>Jan 2026 - Sekarang</span>
+                <h4>Design & Dokumentasi</h4>
+                <p style="font-size: 0.85rem; color: var(--text-gray);">ASTRA Gema Islami - Desain grafis media sosial dan fotografer profesional kegiatan.</p>
+            </div>
+            <div class="card exp-card">
+                <span>Sep 2025 - Okt 2025</span>
+                <h4>Magang Hubungan Internal</h4>
+                <p style="font-size: 0.85rem; color: var(--text-gray);">BEM Politeknik Astra - Berkontribusi dalam divisi hubungan internal Kabinet Dharmatara.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYEK & PRESTASI -->
+    <section id="proyek" style="background: var(--bg-sub);">
+        <h2 class="section-title">Proyek <span class="accent">& Prestasi</span></h2>
+        <div class="grid-container">
+            <div class="card span-2">
+                <span class="badge" style="background: white;">Okt 2025 - Feb 2026</span>
+                <h3>Sistem Informasi Perbankan (Bahasa C)</h3>
+                <p style="margin: 1.2rem 0; color: var(--text-gray);">Proyek kuliah yang mengelola sistem perbankan lengkap dengan fitur transaksi seperti <strong>Transfer, Meminjam, Melunasi, dan Deposito</strong>.</p>
+                <div class="tag-container">
+                    <span class="tag">Language C</span>
+                    <span class="tag">Banking System Logic</span>
+                    <span class="tag">Data Management</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Prestasi</h3>
+                <ul style="list-style: none; margin-top: 1.5rem; font-size: 0.9rem;">
+                    <li style="margin-bottom: 1rem;"><i class="bi bi-trophy-fill accent"></i> Finalis Lomba Vidio Dakwah Kreatif COSMIC 2025</li>
+                    <li><i class="bi bi-award-fill accent"></i> Peserta Lomba UI/UX Design Identitas MI 2025</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+        <h2 class="section-title">Keahlian <span class="accent">& Tools</span></h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Visual Design</h3>
+                <div class="skill-group" style="margin-top: 1.5rem;">
+                    <div class="skill-label"><span>Canva</span> <span>Berpengalaman</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                    <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-gray);">Telah membuat <strong>50++ desain</strong> menggunakan aplikasi Canva.</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Technical & Soft Skills</h3>
+                <div class="tag-container" style="margin-top: 0.5rem;">
+                    <span class="tag">Public Speaking</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Coding (Dasar)</span>
+                    <span class="tag">Design Grafis</span>
+                    <span class="tag">Photography</span>
+                    <span class="tag">Marketing Strategy</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Kemampuan Bahasa</h3>
+                <div class="skill-group" style="margin-top: 1.5rem;">
+                    <div class="skill-label"><span>Bahasa Indonesia</span> <span>100%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-label"><span>Bahasa Inggris</span> <span>30%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 30%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Syalwa Insani Designed for TRPL Portfolio Astra.</p>
+    </footer>
+
+    <script>
+        document.getElementById('year').innerHTML = new Date().getFullYear();
+    </script>
+</body>
+</html>
